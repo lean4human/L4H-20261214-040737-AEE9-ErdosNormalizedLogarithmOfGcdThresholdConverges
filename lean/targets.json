@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f",
-      "source": {
-        "revision": "8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
-        "path": "README.md",
-        "sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős (1964), printed p. 646, equation (8), the assertion of existence, with the forcing threshold defined on printed p. 644.",
-        "prior_credit": "Paul Erdős posed the limit conjecture and proved bounds, including a lower bound that makes any finite limit positive. H. L. Abbott and D. Hanson improved the upper bound, as recorded in Erdős’s 1973 survey. The sunflower bound of Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang yields a further upper bound for the avoidance problem, as recorded in Thomas F. Bloom’s Problem 535 notes."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed integer $r\\ge 3$, does the following limit exist as a finite real number?\n\n$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
@@ -35,7 +23,43 @@
           "title": "两两最大公因数相同的强制阈值的归一化对数极限（Erdős 猜想）",
           "value": "本题问强制阈值的对数在区间上界的对数除以其迭代对数的尺度上是否有首项常数。该常数可以依赖所选整数的固定个数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N < r 时阈值为 N + 1，N ≥ 3 时通常对数公式可直接解释。自然数 atTop 使 N < 3 的实际取值与极限存在性无关。",
+        "correspondence": {
+          "conclusion": "存在可随 r 变化的有限实数 L，使归一化对数序列随 N 趋于无穷而收敛到 L。冻结 Prop 的否定排除至少一个固定 r 的有限极限。",
+          "correspondence": "英中题面的顺序、量词和同一归一化公式与式（8）对应。Lean 对阈值先在自然数内加一，再转为实数取自然对数，最后乘以迭代对数与对数之比。",
+          "definitions": "A 在有限自然数闭区间中，S 是恰好 r 元的子集，Set.Pairwise 检查互异元素。候选避开基数以 sSup 取最大值，再加一得到强制阈值。",
+          "hypotheses": "每个 r ≥ 3 固定后任取自然数序列的尾部，r 可以任意大但与 N 独立。对任何候选构型中的点均有 1 ≤ a ≤ N，故共同的 gcd 为正。",
+          "reviewer": "site-review-DkZxjHQ-BSE5yT1z3xwgMGPEfjD3Yvh-FMAS0CbPWCY",
+          "scope": "本条取式（8）的存在分句。原句的求值问、式（7）的上界和 1973 年的三元上界及带互素商条件的猜想各有自己的覆盖范围。",
+          "source_statement": "Paul Erdős，Mathematics of Computation 18（1964），印本第 646 页式（8）。原句以 Very likely 引入该公式，随后写 exists and perhaps it might be possible to determine its value。PDF 第 1 页即印本第 644 页定义强制阈值。"
+        },
+        "dependencies": "依据 1964 年印本第 644–646 页、同修订双语原稿和管理详情、固定 Target.lean、Mathlib 的有限集与滤子定义，以及用于判定已有结果范围的确切学术引文。",
+        "domains": "r 和 N 用自然数，原文的正整数区间用 Finset.Icc 1 N，A 与 S 用 Finset ℕ，d 由 Nat.gcd 的类型确定为自然数，归一化与 L 用实数。",
+        "evidence": {
+          "audit_sha256": "8cad343cab62153c809136a169b4c834cf09e35fadc2f1c445f3355241d5ac04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26b30e7d8738c4154994ae38521f561ba9b82aae56b1311e0c87be1ba3b65022"
+        },
+        "nonvacuity": "空集为候选基数提供 0，所有候选基数有上界 N。每个固定 r 有无限多个足够大的 N，且 1964 年的下界使任何可能的有限极限都为正。",
+        "preparer": "site-publication-8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
+        "reviewer": "site-review-DkZxjHQ-BSE5yT1z3xwgMGPEfjD3Yvh-FMAS0CbPWCY",
+        "source_sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab",
+        "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1964), printed p. 646, equation (8), the assertion of existence, with the forcing threshold defined on printed p. 644.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the limit conjecture and proved bounds, including a lower bound that makes any finite limit positive. H. L. Abbott and D. Hanson improved the upper bound, as recorded in Erdős’s 1973 survey. The sunflower bound of Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang yields a further upper bound for the avoidance problem, as recorded in Thomas F. Bloom’s Problem 535 notes.",
+        "revision": "8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
+        "sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab"
+      },
+      "state": "ready",
+      "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f"
     }
   }
 }
