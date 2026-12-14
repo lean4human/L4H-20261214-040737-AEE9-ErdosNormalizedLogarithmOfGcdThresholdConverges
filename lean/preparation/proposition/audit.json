@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "固定 r 的临界情形 r = 3 已包含。r 取 1 或 2 时，正整数区间上的阈值最终分别为 1 和 2，极限均为零。",
+      "clause": "fixed_r",
+      "conclusion": "每个符合条件的固定 r 都需有一个实数极限。要否证整个命题，只需找到一个 r ≥ 3 并排除每个实数候选极限。",
+      "definitions": "原文用 t 表示所选整数的个数，冻结题面改记 r。严格递增的整数序列与有限子集可相互转换。",
+      "dependencies": "量词的范围来自 1964 年印本第 644–646 页。1973 年印本第 123 页明确列出 r ≥ 3，进一步印证常用范围。",
+      "hypotheses": "1964 年第 644 页采用固定 t，第 645 页用三元构造和阈值的单调性覆盖 t ≥ 3，第 646 页式（8）只让 n 趋于无穷。",
+      "nonvacuity": "r = 3 满足入口条件，且每个更大的自然数 r 也产生同样的收敛义务。1964 年的下界使每个可能的有限极限为正。",
+      "quantifiers": "最外层对每个自然数 r 量化，经 3 ≤ r 限定后才选择 L。L 可以依赖 r，并在 N 变化前固定。",
+      "scope_and_credit": "Paul Erdős 提出式（8）。随后关于能否确定极限值的提问有独立意义，冻结条目登记存在性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 N < r 时整个区间仍然避开构型，阈值为 N + 1。当 N = 0 时 Lean 的区间为空，该项仅处于滤子的有限前缀。",
+      "clause": "finite_ambient_set",
+      "conclusion": "有限集上的避免条件衡量哪些基数仍可避开恰好 r 元的构型，取最大值并加一便恢复所有该长度子集均含构型的阈值。",
+      "definitions": "Finset.Icc 1 N 是自然数闭区间。将严格递增序列忘掉顺序得到 A，将 A 按升序排列即可恢复原文的序列形式。",
+      "dependencies": "对应 1964 年印本第 644 页的 1 ≤ a₁ < ⋯ < aℓ ≤ n。静态对照采用 Mathlib 的 Finset、子集和 Finset.Icc。",
+      "hypotheses": "N 在文字定义里是正整数，Lean 取自然数索引。对正整数 N，有 A 内每项均满足 1 ≤ a ≤ N。",
+      "nonvacuity": "空集给候选基数 0，且 N ≥ 1 时单元素集合也避开构型。对固定 r，存在任意大的 N 使区间含有 r 元子集。",
+      "quantifiers": "对每个候选基数 k，取存在的有限集 A。检验 A 的避开性时，对所有 S ⊆ A 及基数等于 r 的情形施加条件。",
+      "scope_and_credit": "Paul Erdős 的区间和互异性均保留，固定形式化源码 Erdos535.f 使用同一个区间与候选基数定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S 的基数不足 r 时不会触发等式检查。a = b 时不检查 gcd(a,a)，因此无需让共同公因数等于各成员本身。",
+      "clause": "distinct_pair_gcd",
+      "conclusion": "Lean 禁止存在一个对全部不同对都成立的共同最大公因数。d 允许等于 1，也允许等于任意能由这些对实现的更大正整数。",
+      "definitions": "Set.Pairwise 遍历集合中的不同成员。Nat.gcd 的值在正自然数上与题面所用正整数最大公因数一致，对称性允许从无序对检验转到有序对检验。",
+      "dependencies": "依赖正整数最大公因数的正性和对称性，以及 Mathlib 中 Set.Pairwise 对不同成员应用二元谓词的定义。",
+      "hypotheses": "r ≥ 3 保证候选 S 有不同的成员，S ⊆ A ⊆ Finset.Icc 1 N 保证它们均为正。此时任何共同等式的自然数 d 自动满足 d ≥ 1。",
+      "nonvacuity": "当 N ≥ r 时确有 r 元候选集。若 N 至少达到前 r 个素数中的最大者，这些素数给出 d = 1 的一个实际构型。",
+      "quantifiers": "每个 S 的构型要求先存在同一个 d，再对 S 内所有互异元素对检查等式。外侧否定使 A 内各个 r 元子集都避开这一构型。",
+      "scope_and_credit": "这正是 1964 年第 644 页的共同最大公因数条件。1973 年式（4.3）另加素因子重数和互素商条件，属于相关的独立猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mᵣ(N) = N 时长度 N + 1 的输入家族为空，因此定义中的全称成立。Mᵣ(N) = 0 时最小可用正长度为 1。",
+      "clause": "forcing_threshold",
+      "conclusion": "取对数前的自然数 fAvoid r N + 1 是 1964 年的最小正强制长度。随后强制阈值被嵌入实数以计算自然对数。",
+      "definitions": "fAvoid 对避开集 A 的所有自然数基数取上确界。空集保证候选集非空且基数至多 N，故上确界就是达到的最大值。加一发生在自然数内。",
+      "dependencies": "用到有限区间基数约束、空集、自然数的有界上确界和有限集可按给定基数取子集。固定 Erdos535.f 提供对应的避开定义。",
+      "hypotheses": "避开性质对子集继承，因为较小集合里的 r 元构型也会出现在较大集合中。证明阈值身份只用这一继承性和区间有限性。",
+      "nonvacuity": "所有 N 的候选基数中都有 0，因此不会对空候选集套用 sSup。固定 r ≥ 3 且 N ≥ 1 时最大避开基数至少为 1。",
+      "quantifiers": "从达到 Mᵣ(N) 的避开集可取到每个正长度 ℓ ≤ Mᵣ(N) 的避开子集。所有基数为 Mᵣ(N)+1 的子集都满足强制性质。",
+      "scope_and_credit": "1964 年文章用强制阈值，1970 年第 1 节和 1973 年第 4 节用最大避开基数。对两者分别归功时必须保留加一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 N ≥ 3 且 r ≥ 3 时，用避开极值代替强制阈值造成的归一化误差介于 0 和 log 2 乘归一化因子之间，因而趋于零。",
+      "clause": "normalized_logarithm",
+      "conclusion": "序列值正是式（8）的归一化量。式（4）的下界给出正的下极限界，若收敛，其实数极限因而为正。",
+      "definitions": "Real.log 表示自然对数。先取强制阈值的对数，再乘以实数 log(log N) 除以 log N，与式（8）的分子和分母逐项相同。",
+      "dependencies": "对应 1964 年印本第 646 页式（8）。自然数转实数发生在 Real.log 计算之前，除法和乘法都在实数中进行。",
+      "hypotheses": "N ≥ 3 时 log N 和 log(log N) 都为正。fAvoid r N + 1 ≥ 1，因而阈值对数在通常实分析定义域内。",
+      "nonvacuity": "对每个固定 r，可在无限多个 N ≥ 3 上评价此式，且 Erdős 的下界从某一 N 起使这批值统一严格远离零。",
+      "quantifiers": "函数的输入 N 是自然数，固定参数 r 由外部量词提供，取阈值和计算归一化因子都使用同一个 N。",
+      "scope_and_credit": "Erdős 的式（8）给出归一化方式。1973 年报告的改进幂次界和第 535 题说明的向日葵上界只控制这个序列的大小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "通常对数表达式在 N = 0 或 N = 1 有定义域或分母问题，在 N ≥ 3 完全符合实分析定义。有限初项不会改变任意邻域的最终性质。",
+      "clause": "positive_integer_tail",
+      "conclusion": "Lean 尾部滤子表达沿正整数趋于无穷的极限，和原文只让 n 增大的范围相同，且限制了极限必须在实数中。",
+      "definitions": "目标先用 fun N : ℕ 确定索引类型，atTop 指自然数尾部滤子。nhds L 是有限实数 L 的邻域滤子。",
+      "dependencies": "使用 Mathlib 自然数的标准顺序、Filter.atTop、Filter.Tendsto 与 ℝ 的 nhds。文本对照只需这些定义的通常语义。",
+      "hypotheses": "文字允许从 N ≥ 3 开始取值。自然数索引的 Lean 式可在 0、1、2 处求值，删除这些有限个初项后收敛条件等价。",
+      "nonvacuity": "自然数尾部滤子中的每个基本尾部均有无穷多个索引，测试所有邻域产生真实约束，不会因删除初项而自动成立。",
+      "quantifiers": "自然数 atTop 的最终性质由某个阈值后的所有 N 决定。趋于 L 表示 L 的每个邻域都包含该序列从某一项起的值。",
+      "scope_and_credit": "原作者的变量 n 是整数序列的正整数上界。冻结稿写作 N，并明确保留对整数序列的收敛测试。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "序列发散到正无穷，或具有两个不同的子序列极限，都能排除一个固定 r 的有限极限。仅有最终上界仍允许振荡。",
+      "clause": "finite_limit_direction",
+      "conclusion": "证明方向是建立整个存在性命题。否证方向是证明 ¬wishpool_target_prop，数学上等价于给出一个 r ≥ 3 使每个有限实数 L 都无法作为极限。",
+      "definitions": "愿望目标是 wishpool_target_prop，定义体是带局部避开极值定义的闭合 Prop。Tendsto 到 nhds L 断言该实序列收敛。",
+      "dependencies": "静态对应来自固定 Target.lean 和 Mathlib 的实数、邻域与滤子定义。正式展开、站点准入和解答验收由题仓相应 CI 回执确认。",
+      "hypotheses": "L 的存在只取决于固定 r 的序列，定义没有另加统一收敛或统一极限假设。固定 r 的输入范围保留 r ≥ 3。",
+      "nonvacuity": "1964 年下界给出严格正的下极限界。即使另有同尺度上界，仍须建立上下极限相等才能得出本条的收敛结论。",
+      "quantifiers": "对于每一个固定的 r，存在一个有限实数 L，随后对 L 的每个邻域有一个尾部使所有对应序列项都落入该邻域。",
+      "scope_and_credit": "第 646 页原句以 Very likely 引出式（8）的存在猜想，随后另问能否确定数值。现存管理引文中的上下界都属于部分成果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26b30e7d8738c4154994ae38521f561ba9b82aae56b1311e0c87be1ba3b65022",
+  "repository": "lean4human/L4H-20261214-040737-AEE9-ErdosNormalizedLogarithmOfGcdThresholdConverges",
+  "reviewer_operation": "site-review-DkZxjHQ-BSE5yT1z3xwgMGPEfjD3Yvh-FMAS0CbPWCY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1964 年期刊重印本第 644 页在闭区间内以严格递增序列定义最小强制长度，第 646 页式（8）原句明确猜测归一化量存在极限，并另问其值。第 645 页三元避开构造及 fₜ ≥ f₃ 给出固定 t ≥ 3 的正下界。冻结双语稿与同修订管理正文一致，保留存在分句并解释有限区间中阈值等于最大避开基数加一。该加一的等式来自避开性质对子集继承和最大值可达到。固定 Lean 文件把同一归一式的正向存在性置于每个固定 r 的量词内。1970 年的增长阶重述、1973 年的改进界、ALWZ 向日葵定理的应用及固定 Erdos535 文件均没有给出式（8）存在问的完整解答。",
+  "source_digest": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab",
+  "target_id": "proposition"
+}
