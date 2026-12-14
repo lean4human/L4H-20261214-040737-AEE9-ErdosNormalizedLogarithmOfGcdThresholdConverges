@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed integer $r\\ge 3$, does the following limit exist as a finite real number?",
+      "id": "fixed_r",
+      "lean_fragment": "∀ (r : ℕ), 3 ≤ r →\n  ∃ L : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, let $f_r(N)$ be the least positive integer $\\ell$ such that every $\\ell$-element subset of $\\{1,\\ldots,N\\}$ contains a subset $S$ of exactly $r$ elements",
+      "id": "finite_ambient_set",
+      "lean_fragment": "∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧\n    (∀ S ⊆ A, S.card = r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "并且存在整数 $d\\ge 1$，使 $S$ 中任意两个不同的元素 $a,b\\in S$ 均满足 $\\gcd(a,b)=d$。",
+      "id": "distinct_pair_gcd",
+      "lean_fragment": "(∀ S ⊆ A, S.card = r →\n      ¬ (∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $\\ell=N+1$ 时，没有需要检验的子集，因此该性质成立。令 $M_r(N)$ 为不含这类 $S$ 的子集的最大基数，则 $f_r(N)=M_r(N)+1$。",
+      "id": "forcing_threshold",
+      "lean_fragment": "Real.log ((fAvoid r N + 1 : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
+      "id": "normalized_logarithm",
+      "lean_fragment": "(fun N : ℕ => Real.log ((fAvoid r N + 1 : ℕ) : ℝ) *\n        (Real.log (Real.log (N : ℝ)) / Real.log (N : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对数取自然对数，$N$ 沿正整数趋于无穷。式中的表达式可取 $N\\ge 3$。",
+      "id": "positive_integer_tail",
+      "lean_fragment": "Filter.atTop (nhds L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定整数 $r\\ge 3$，下列极限是否存在且为有限实数？",
+      "id": "finite_limit_direction",
+      "lean_fragment": "∃ L : ℝ,\n    Filter.Tendsto\n      (fun N : ℕ => Real.log ((fAvoid r N + 1 : ℕ) : ℝ) *\n        (Real.log (Real.log (N : ℝ)) / Real.log (N : ℝ)))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the forcing threshold as one more than the maximum avoiding size and asks for convergence to a finite real limit along the natural numbers.",
+      "credit": "Paul Erdős posed the limit conjecture in 1964 and proved the positive lower bound on the normalized scale. H. L. Abbott and D. Hanson improved the power bound. Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang proved the sunflower theorem used for the later bound described in Thomas F. Bloom’s notes.",
+      "motivation": "Erdős’s lower bound identifies a scale for the logarithm of the forcing threshold. The existence question asks whether the growth on that scale settles to a leading constant for each fixed number of selected integers.",
+      "statement": "For each fixed integer $r\\ge 3$, does the following limit exist as a finite real number?\n\n$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
+      "title": "Erdős’s Normalized Logarithm Limit for the Equal Pairwise Greatest Common Divisor Threshold"
+    },
+    "zh": {
+      "contribution": "Lean 目标用最大避开基数加一表达强制阈值，并将每个固定参数对应的有限实极限存在性写为闭合命题。",
+      "credit": "Paul Erdős 于 1964 年提出极限猜想，并证明归一化尺度上的正下界。H. L. Abbott 和 D. Hanson 改进了幂次上界。Ryan Alweiss、Shachar Lovett、Kewen Wu 和 Jiapeng Zhang 证明的向日葵定理给出进一步的上界，数论应用见 Thomas F. Bloom 的题目说明。",
+      "motivation": "Erdős 的下界给出了衡量强制阈值对数增长的尺度。本题问固定所选整数的个数后，这一尺度上的归一化增长是否趋于一个首项常数。",
+      "statement": "对每个固定整数 $r\\ge 3$，下列极限是否存在且为有限实数？\n\n$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
+      "title": "两两最大公因数相同的强制阈值的归一化对数极限（Erdős 猜想）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-040737-AEE9-ErdosNormalizedLogarithmOfGcdThresholdConverges",
+  "review_scope": {
+    "boundary_cases": "N < r 时阈值为 N + 1，N ≥ 3 时通常对数公式可直接解释。自然数 atTop 使 N < 3 的实际取值与极限存在性无关。",
+    "correspondence": {
+      "conclusion": "存在可随 r 变化的有限实数 L，使归一化对数序列随 N 趋于无穷而收敛到 L。冻结 Prop 的否定排除至少一个固定 r 的有限极限。",
+      "correspondence": "英中题面的顺序、量词和同一归一化公式与式（8）对应。Lean 对阈值先在自然数内加一，再转为实数取自然对数，最后乘以迭代对数与对数之比。",
+      "definitions": "A 在有限自然数闭区间中，S 是恰好 r 元的子集，Set.Pairwise 检查互异元素。候选避开基数以 sSup 取最大值，再加一得到强制阈值。",
+      "hypotheses": "每个 r ≥ 3 固定后任取自然数序列的尾部，r 可以任意大但与 N 独立。对任何候选构型中的点均有 1 ≤ a ≤ N，故共同的 gcd 为正。",
+      "reviewer": "site-review-DkZxjHQ-BSE5yT1z3xwgMGPEfjD3Yvh-FMAS0CbPWCY",
+      "scope": "本条取式（8）的存在分句。原句的求值问、式（7）的上界和 1973 年的三元上界及带互素商条件的猜想各有自己的覆盖范围。",
+      "source_statement": "Paul Erdős，Mathematics of Computation 18（1964），印本第 646 页式（8）。原句以 Very likely 引入该公式，随后写 exists and perhaps it might be possible to determine its value。PDF 第 1 页即印本第 644 页定义强制阈值。"
+    },
+    "dependencies": "依据 1964 年印本第 644–646 页、同修订双语原稿和管理详情、固定 Target.lean、Mathlib 的有限集与滤子定义，以及用于判定已有结果范围的确切学术引文。",
+    "domains": "r 和 N 用自然数，原文的正整数区间用 Finset.Icc 1 N，A 与 S 用 Finset ℕ，d 由 Nat.gcd 的类型确定为自然数，归一化与 L 用实数。",
+    "nonvacuity": "空集为候选基数提供 0，所有候选基数有上界 N。每个固定 r 有无限多个足够大的 N，且 1964 年的下界使任何可能的有限极限都为正。",
+    "preparer": "site-publication-8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
+    "reviewer": "site-review-DkZxjHQ-BSE5yT1z3xwgMGPEfjD3Yvh-FMAS0CbPWCY",
+    "source_sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab",
+    "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1964), printed p. 646, equation (8), the assertion of existence, with the forcing threshold defined on printed p. 644.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the limit conjecture and proved bounds, including a lower bound that makes any finite limit positive. H. L. Abbott and D. Hanson improved the upper bound, as recorded in Erdős’s 1973 survey. The sunflower bound of Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang yields a further upper bound for the avoidance problem, as recorded in Thomas F. Bloom’s Problem 535 notes.",
+    "revision": "8ea6fe3d18cf129c69cd520c55cda2b11e4b3522",
+    "sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab"
+  },
+  "source_digest": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab",
+  "sources": {
+    "README.md": {
+      "sha256": "2d6cc7974b3f85924091c3e9d90ece9e0c07073f5ed633b0ce3e6e4a4e5a6bab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet fAvoid : ℕ → ℕ → ℕ := fun r N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧\n    (∀ S ⊆ A, S.card = r →\n      ¬ (∃ d, (S : Set ℕ).Pairwise (fun a b => Nat.gcd a b = d))) ∧\n    A.card = k}\n∀ (r : ℕ), 3 ≤ r →\n  ∃ L : ℝ,\n    Filter.Tendsto\n      (fun N : ℕ => Real.log ((fAvoid r N + 1 : ℕ) : ℝ) *\n        (Real.log (Real.log (N : ℝ)) / Real.log (N : ℝ)))\n      Filter.atTop (nhds L)\n)\n",
+    "state": "preparing",
+    "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f"
+  },
+  "target_id": "proposition"
+}
