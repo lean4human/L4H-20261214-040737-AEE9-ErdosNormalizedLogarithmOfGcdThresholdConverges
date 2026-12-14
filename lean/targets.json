@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-040737-AEE9-ErdosNormalizedLogarithmOfGcdThresholdConverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bffa03ab6522f4d09478275c687d57ab6afb857d546f5981061c1a3dead06e0f",
+      "source": {
+        "revision": "ad7b02234e70382d3e4c7d374651341d47e13c01",
+        "path": "README.md",
+        "sha256": "63db1223ed08069ded64c4c2611d49a33a1d1dda3b2a2c6ca212228ed52f1d38",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1964), printed p. 646, equation (8), the assertion of existence, with the forcing threshold defined on printed p. 644.",
+        "prior_credit": "Paul Erdős posed the limit conjecture and proved bounds, including a lower bound that makes any finite limit positive. H. L. Abbott and D. Hanson improved the upper bound, as recorded in Erdős’s 1973 survey. The sunflower bound of Ryan Alweiss, Shachar Lovett, Kewen Wu and Jiapeng Zhang yields a further upper bound for the avoidance problem, as recorded in Thomas F. Bloom’s Problem 535 notes."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed integer $r\\ge 3$, does the following limit exist as a finite real number?\n\n$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
+          "title": "Erdős’s Normalized Logarithm Limit for the Equal Pairwise Greatest Common Divisor Threshold",
+          "value": "The target asks whether the logarithm of the forcing threshold has a leading constant on the scale of the logarithm of the interval endpoint divided by its iterated logarithm. The constant may depend on the fixed number of selected integers."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $r\\ge 3$，下列极限是否存在且为有限实数？\n\n$$\\lim_{N\\to\\infty}\\log f_r(N)\\,\\frac{\\log\\log N}{\\log N}$$",
+          "title": "两两最大公因数相同的强制阈值的归一化对数极限（Erdős 猜想）",
+          "value": "本题问强制阈值的对数在区间上界的对数除以其迭代对数的尺度上是否有首项常数。该常数可以依赖所选整数的固定个数。"
+        }
+      }
+    }
+  }
 }
